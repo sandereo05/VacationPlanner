@@ -1,0 +1,28 @@
+{
+  "name": "vacationplanner",
+  "version": "1.0.0",
+  "description": "Tool for collaborative planning of vacation with a group.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sandereo05/VacationPlanner.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/sandereo05/VacationPlanner/issues"
+  },
+  "homepage": "https://github.com/sandereo05/VacationPlanner#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.112.2"
+  },
+  "devDependencies": {
+    "vite": "^8.2.1"
+  }
+}

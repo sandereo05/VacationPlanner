@@ -319,6 +319,11 @@ tfoot td {
   color: var(--color-muted);
 }
 
+.empty {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
 .trip-card-body .trip-price {
   color: var(--color-primary);
   font-weight: 600;
