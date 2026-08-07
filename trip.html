@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VacationPlanner - Trip</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo"><a href="index.html">VacationPlanner</a></h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="trip-meta">
+      <h2 id="trip-name">Trip</h2>
+      <span class="trip-id-badge">ID: <code id="trip-id-value"></code></span>
+    </section>
+
+    <section class="trip-section">
+      <h3>Members</h3>
+      <ul class="members-list" id="members-list"></ul>
+    </section>
+
+    <section class="trip-section">
+      <h3>Availability</h3>
+      <p class="section-hint">Click your row to mark the days you're available. Darker columns mean more people are free.</p>
+      <div class="availability-wrap">
+        <table class="availability-table" id="availability-table"></table>
+      </div>
+    </section>
+
+    <section class="trip-section">
+      <h3>Suggested trips</h3>
+      <ul class="suggested-trips" id="suggested-trips"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 VacationPlanner</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/trip.js"></script>
+</body>
+</html>
