@@ -107,10 +107,53 @@ export async function clearAvailable(userId, day) {
 export async function fetchSuggestions(tripId) {
   const { data, error } = await supabase
     .from("suggestions")
-    .select("*")
+    .select("*, suggestion_links (*)")
     .eq("trip_id", tripId)
     .order("created_at");
 
   if (error) throw error;
+  return data;
+}
+
+// Links are replaced wholesale on save: simpler than diffing, and the lists
+// are short enough that it does not matter.
+async function replaceLinks(suggestionId, links) {
+  const { error: deleteError } = await supabase
+    .from("suggestion_links")
+    .delete()
+    .eq("suggestion_id", suggestionId);
+
+  if (deleteError) throw deleteError;
+  if (links.length === 0) return;
+
+  const { error } = await supabase
+    .from("suggestion_links")
+    .insert(links.map((link) => ({ ...link, suggestion_id: suggestionId })));
+
+  if (error) throw error;
+}
+
+export async function createSuggestion(tripId, fields, links = []) {
+  const { data, error } = await supabase
+    .from("suggestions")
+    .insert({ ...fields, trip_id: tripId })
+    .select()
+    .single();
+
+  if (error) throw error;
+  await replaceLinks(data.id, links);
+  return data;
+}
+
+export async function updateSuggestion(suggestionId, fields, links = []) {
+  const { data, error } = await supabase
+    .from("suggestions")
+    .update(fields)
+    .eq("id", suggestionId)
+    .select()
+    .single();
+
+  if (error) throw error;
+  await replaceLinks(suggestionId, links);
   return data;
 }

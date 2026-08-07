@@ -38,7 +38,23 @@ create table if not exists suggestions (
   created_at  timestamptz not null default now()
 );
 
+alter table suggestions add column if not exists description text;
+
+-- Flight or stay links pinned to a suggestion. The price here is typed by hand
+-- and is deliberately NOT part of the suggestion's estimated cost.
+create table if not exists suggestion_links (
+  id             uuid primary key default gen_random_uuid(),
+  suggestion_id  uuid not null references suggestions (id) on delete cascade,
+  kind           text not null check (kind in ('ticket', 'stay')),
+  label          text,
+  url            text not null,
+  price          numeric(10, 2),
+  created_at     timestamptz not null default now()
+);
+
 create index if not exists users_trip_id_idx on users (trip_id);
+create index if not exists suggestion_links_suggestion_id_idx
+  on suggestion_links (suggestion_id);
 create index if not exists availability_user_id_idx on availability (user_id);
 create index if not exists suggestions_trip_id_idx on suggestions (trip_id);
 
@@ -49,11 +65,13 @@ alter table trips enable row level security;
 alter table users enable row level security;
 alter table availability enable row level security;
 alter table suggestions enable row level security;
+alter table suggestion_links enable row level security;
 
 drop policy if exists "public access" on trips;
 drop policy if exists "public access" on users;
 drop policy if exists "public access" on availability;
 drop policy if exists "public access" on suggestions;
+drop policy if exists "public access" on suggestion_links;
 
 create policy "public access" on trips
   for all to anon using (true) with check (true);
@@ -62,4 +80,6 @@ create policy "public access" on users
 create policy "public access" on availability
   for all to anon using (true) with check (true);
 create policy "public access" on suggestions
+  for all to anon using (true) with check (true);
+create policy "public access" on suggestion_links
   for all to anon using (true) with check (true);

@@ -372,6 +372,310 @@ tfoot td {
   font-size: 0.875rem;
 }
 
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  opacity: 0.9;
+}
+
+/* The add button is square and tinted, so it reads as "add" rather than as
+   the round close buttons that share this class. */
+#add-suggestion {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 7px;
+  background: #e8f0fb;
+  border: 1px solid #c5d9f4;
+  color: var(--color-primary);
+  font-size: 1.2rem;
+  font-weight: 500;
+  padding-bottom: 2px;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+#add-suggestion:hover {
+  background: #d8e6f9;
+  border-color: var(--color-primary);
+  opacity: 1;
+}
+
+.trip-card {
+  cursor: pointer;
+  text-align: left;
+}
+
+.trip-card:hover,
+.trip-card:focus-visible {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.avatar.small {
+  width: 1.35rem;
+  height: 1.35rem;
+  font-size: 0.7rem;
+  margin-right: 0.15rem;
+}
+
+.trip-available {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.35rem !important;
+  font-size: 0.8rem !important;
+}
+
+.trip-available.none {
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+/* Popups */
+
+.modal {
+  border: none;
+  border-radius: 10px;
+  padding: 0;
+  width: min(520px, 92vw);
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.modal::backdrop {
+  background: rgba(15, 23, 32, 0.5);
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.modal-head h3 {
+  margin: 0;
+}
+
+.modal-head .icon-button {
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.modal label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.modal input,
+.modal textarea {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  width: 100%;
+}
+
+.modal textarea {
+  resize: vertical;
+}
+
+.field-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.field-row label {
+  flex: 1;
+}
+
+.field-hint {
+  margin: -0.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.field-hint.bad {
+  color: #b42318;
+}
+
+.modal fieldset {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  margin: 0;
+}
+
+.modal legend {
+  padding: 0 0.35rem;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.link-row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 5rem auto;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.link-row .icon-button {
+  background: transparent;
+  color: var(--color-muted);
+  width: 1.6rem;
+  height: 1.6rem;
+  align-self: center;
+}
+
+.modal button {
+  padding: 0.55rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.modal button.secondary {
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.modal button.small {
+  font-size: 0.85rem;
+  padding: 0.35rem 0.7rem;
+}
+
+.modal button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+.detail-image {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.detail-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.detail-facts dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-muted);
+}
+
+.detail-facts dd {
+  margin: 0.1rem 0 0;
+  font-weight: 600;
+}
+
+.detail-description {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.detail-links h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+}
+
+.detail-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.detail-links li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.detail-links a {
+  color: var(--color-primary);
+  overflow-wrap: anywhere;
+}
+
+.link-price {
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.detail-people {
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  gap: 0.75rem !important;
+}
+
+.detail-people li {
+  align-items: center;
+}
+
+@media (max-width: 520px) {
+  .link-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .field-row {
+    flex-direction: column;
+  }
+}
+
 .trip-card-body .trip-price {
   color: var(--color-primary);
   font-weight: 600;
