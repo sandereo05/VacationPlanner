@@ -19,7 +19,8 @@
         <h2>Join a trip</h2>
         <form id="join-form">
           <label for="trip-id">Trip ID</label>
-          <input type="text" id="trip-id" name="trip-id" placeholder="Enter trip ID" required>
+          <input type="text" id="trip-id" name="trip-id" placeholder="Enter trip ID" autocomplete="off" required>
+          <p class="form-error" id="join-error" role="alert" hidden></p>
           <button type="submit">Join</button>
         </form>
       </div>

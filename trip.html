@@ -9,7 +9,7 @@
 <body>
   <header class="site-header">
     <div class="container">
-      <h1 class="logo"><a href="index.html">VacationPlanner</a></h1>
+      <h1 class="logo"><a href="login.html">VacationPlanner</a></h1>
     </div>
   </header>
 
@@ -33,10 +33,16 @@
     </section>
 
     <section class="trip-section">
-      <h3>Suggested trips</h3>
+      <div class="section-head">
+        <h3>Suggested trips</h3>
+        <button class="icon-button" id="add-suggestion" title="Suggest a trip" aria-label="Suggest a trip">+</button>
+      </div>
       <ul class="suggested-trips" id="suggested-trips"></ul>
     </section>
   </main>
+
+  <dialog class="modal" id="detail-modal"></dialog>
+  <dialog class="modal" id="edit-modal"></dialog>
 
   <footer class="site-footer">
     <div class="container">
