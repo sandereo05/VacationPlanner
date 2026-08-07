@@ -83,3 +83,64 @@ main h2 {
 .site-footer .container {
   padding: 1rem 1.5rem;
 }
+
+.login {
+  max-width: 360px;
+  margin: 3rem auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.login-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.login-card h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.login-card label {
+  text-align: left;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.login-card input {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.login-card button {
+  padding: 0.6rem 0.75rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.login-card button:hover {
+  opacity: 0.9;
+}
+
+.login-divider {
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  margin: 1rem 0;
+}
