@@ -138,6 +138,26 @@ main h2 {
   opacity: 0.9;
 }
 
+.form-error {
+  margin: 0;
+  text-align: left;
+  font-size: 0.85rem;
+  color: #b42318;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  border-radius: 6px;
+  padding: 0.5rem 0.65rem;
+}
+
+.input-error {
+  border-color: #f0968d !important;
+}
+
+.login-card button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 .login-divider {
   text-align: center;
   color: var(--color-muted);
@@ -317,6 +337,34 @@ tfoot td {
   margin: 0;
   font-size: 0.875rem;
   color: var(--color-muted);
+}
+
+.trip-missing {
+  max-width: 360px;
+  margin: 4rem auto;
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 2rem 1.5rem;
+}
+
+.trip-missing h2 {
+  margin-top: 0;
+}
+
+.trip-missing p {
+  color: var(--color-muted);
+}
+
+.button-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 6px;
+  background: var(--color-primary);
+  color: #fff;
+  text-decoration: none;
 }
 
 .empty {

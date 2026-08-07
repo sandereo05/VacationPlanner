@@ -1,5 +1,5 @@
 import {
-  ensureTrip,
+  fetchTrip,
   joinTrip,
   fetchTripMembers,
   fetchAvailability,
@@ -9,7 +9,7 @@ import {
 } from "./supabase.js";
 
 const params = new URLSearchParams(window.location.search);
-const tripId = params.get("trip") || "DEMO123";
+const tripId = (params.get("trip") || "").trim().toUpperCase();
 
 document.getElementById("trip-id-value").textContent = tripId;
 document.getElementById("trip-name").textContent = `Trip ${tripId}`;
@@ -189,9 +189,23 @@ function renderSuggestions(suggestions) {
   });
 }
 
+// A missing trip means a bad link or a typed code, not an error to log.
+function showMissingTrip() {
+  document.querySelector("main").innerHTML = `
+    <section class="trip-missing">
+      <h2>Trip not found</h2>
+      <p>No trip has the ID <code>${tripId}</code>.</p>
+      <a class="button-link" href="login.html">Back to start</a>
+    </section>
+  `;
+}
+
 async function load() {
   try {
-    await ensureTrip(tripId);
+    if (!tripId || !(await fetchTrip(tripId))) {
+      showMissingTrip();
+      return;
+    }
 
     const name = askForName();
     if (name) currentUser = await joinTrip(tripId, name);
